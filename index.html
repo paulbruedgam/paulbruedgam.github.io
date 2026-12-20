@@ -12,58 +12,87 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <style>
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+    /* Design-System „Paul Brüdgam“: Themen Bühne (dunkel) und Hell (Lesebereich) */
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #1b1f24;
-      --muted: #5b6470;
-      --border: #dde1e6;
-      --accent: #0b5cad;
-      --accent-text: #ffffff;
-      --radius: 10px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111418;
-        --surface: #1a1f25;
-        --text: #e6e9ed;
-        --muted: #9aa4af;
-        --border: #2c333b;
-        --accent: #5aa2ef;
-        --accent-text: #0b1420;
-      }
+      --brand-nachtblau: #0F1E33;
+      --brand-marineblau: #1D3557;
+      --brand-stahlblau: #2F5D8C;
+      --brand-signalorange: #FF7A1A;
+      --brand-orange-dunkel: #B34A00;
+      --brand-papierweiss: #F7F5F0;
+      --surface: #F7F5F0;
+      --surface-raised: #FFFFFF;
+      --surface-tint: #F1EDE6;
+      --ink: #0F1E33;
+      --ink-muted: #3B4A5E;
+      --line: #D9D3C6;
+      --link: #B34A00;
+      --stage-ink: #F7F5F0;
+      --stage-muted: #B8C4D4;
+      --stage-dot: #2A4166;
+      --action: #FF7A1A;
+      --on-action: #0F1E33;
+      --focus: #B34A00;
+      --radius-control: 6px;
+      --radius-surface: 8px;
+      --font-sans: "IBM Plex Sans", Aptos, "Segoe UI", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-sans);
       font-size: 17px;
-      line-height: 1.6;
-      background: var(--bg);
-      color: var(--text);
+      line-height: 28px;
+      background: var(--surface);
+      color: var(--ink);
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-    header { padding: 64px 0 40px; border-bottom: 1px solid var(--border); }
-    h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 6px; }
-    .role { color: var(--muted); margin: 0 0 24px; }
-    .intro { max-width: 640px; margin: 0 0 28px; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    /* Bühne: Kopfbereich */
+    .stage {
+      position: relative;
+      background: var(--brand-nachtblau);
+      color: var(--stage-ink);
+      padding: 64px 0 48px;
+      overflow: hidden;
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--stage-dot) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 85%);
+      mask-image: linear-gradient(115deg, transparent 35%, #000 85%);
+      pointer-events: none;
+    }
+    .stage .wrap { position: relative; }
+    h1 { font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px; }
+    .role { color: var(--stage-muted); margin: 0 0 32px; }
     .btn {
       display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: var(--accent-text);
+      padding: 8px 16px;
+      border-radius: var(--radius-control);
+      background: var(--action);
+      color: var(--on-action);
       font-weight: 600;
       text-decoration: none;
     }
-    .btn:hover, .btn:focus-visible { filter: brightness(1.08); }
-    main { padding: 40px 0 56px; }
-    h2 { font-size: 1.35rem; margin: 0 0 4px; }
-    .section-note { color: var(--muted); margin: 0 0 24px; font-size: 0.95rem; }
+    .btn:hover { filter: brightness(1.06); }
+
+    /* Hell: Lesebereich */
+    main { padding: 48px 0; }
+    h2 { font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .section-note { color: var(--ink-muted); margin: 0 0 24px; font-size: 15px; line-height: 24px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      gap: 24px;
       list-style: none;
       padding: 0;
       margin: 0;
@@ -72,27 +101,31 @@
       display: flex;
       flex-direction: column;
       height: 100%;
-      padding: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-surface);
     }
-    .card h3 { font-size: 1.1rem; margin: 0 0 8px; line-height: 1.3; }
-    .card h3 a { color: var(--text); text-decoration: none; }
-    .card h3 a:hover, .card h3 a:focus-visible { color: var(--accent); text-decoration: underline; }
-    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; flex: 1; }
-    .card .links { display: flex; gap: 16px; font-size: 0.9rem; }
-    .card .links a { color: var(--accent); }
-    footer { border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }
-    footer a { color: var(--muted); }
-    footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+    .card h3 { font-size: 22px; line-height: 30px; font-weight: 600; margin: 0 0 8px; }
+    .card h3 a { color: var(--ink); text-decoration: none; }
+    .card h3 a:hover, .card h3 a:focus-visible { color: var(--link); text-decoration: underline; }
+    .card p { margin: 0 0 16px; color: var(--ink-muted); font-size: 15px; line-height: 24px; flex: 1; }
+    .card .links { display: flex; gap: 16px; font-size: 15px; }
+    .card .links a { color: var(--link); }
+
+    /* Fußbereich */
+    footer { background: var(--surface-tint); border-top: 1px solid var(--line); padding: 24px 0; color: var(--ink-muted); font-size: 15px; }
+    footer a { color: var(--ink-muted); }
+    footer a:hover { color: var(--link); }
+    footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 24px; }
   </style>
 </head>
 <body>
-  <header>
+  <header class="stage">
     <div class="wrap">
       <h1>Paul Brüdgam</h1>
       <p class="role">Senior Security Consultant · Informationssicherheit &amp; IT-Grundschutz</p>
+      <a class="btn" href="https://www.bruedgam.eu/">Zur Webseite bruedgam.eu →</a>
     </div>
   </header>
 
@@ -101,10 +134,6 @@
       <h2>Projekte</h2>
       <p class="section-note">Automatisch aus meinen öffentlichen GitHub-Pages-Repositories geladen.</p>
       <ul id="projects" class="grid"></ul>
-    </div>
-
-    <div class="wrap" style="margin-top: 40px;">
-      <a class="btn" href="https://www.bruedgam.eu/">Zur Webseite bruedgam.eu →</a>
     </div>
   </main>
 
